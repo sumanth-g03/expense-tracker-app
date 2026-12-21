@@ -1,0 +1,58 @@
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Expense Tracker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <h1>Expense Tracker</h1>
+    <p class="total">
+      <span id="total-label">Total spent</span>
+      <strong id="total-amount">₹0.00</strong>
+    </p>
+  </header>
+
+  <main class="layout">
+    <section class="panel" aria-labelledby="add-heading">
+      <h2 id="add-heading">Add an expense</h2>
+      <form id="expense-form" novalidate>
+        <label for="title">What was it for?</label>
+        <input id="title" type="text" maxlength="60" autocomplete="off">
+
+        <label for="amount">Amount in ₹</label>
+        <input id="amount" type="number" min="0.01" step="0.01" inputmode="decimal">
+
+        <label for="category">Category</label>
+        <select id="category"></select>
+
+        <label for="date">Date</label>
+        <input id="date" type="date">
+
+        <p id="form-error" class="error" role="alert"></p>
+        <button type="submit">Add expense</button>
+      </form>
+
+      <h2>Spending by category</h2>
+      <ul id="breakdown" class="breakdown"></ul>
+    </section>
+
+    <section class="panel" aria-labelledby="list-heading">
+      <div class="list-head">
+        <h2 id="list-heading">Expenses</h2>
+        <div class="list-tools">
+          <label for="filter">Show</label>
+          <select id="filter"></select>
+          <button type="button" id="export" class="secondary">Export CSV</button>
+        </div>
+      </div>
+      <ul id="expense-list" class="expense-list"></ul>
+      <p id="empty" class="empty" hidden></p>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
